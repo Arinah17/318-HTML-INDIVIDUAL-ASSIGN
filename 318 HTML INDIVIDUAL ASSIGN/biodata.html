@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My Biodata</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Georgia, Serif;
+    background-image: url("media/background website.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: 5px;
+}
+
+/* Navigation Bar */
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #655337;
+}
+
+ul li {
+    float: left;
+}
+
+ul li a {
+    display: block;
+    color: rgb(229, 222, 206);
+    text-align: center;
+    padding: 25px;
+    text-decoration: none;
+}
+
+ul li a:hover:not(.active) {
+    background-color: #a59a79;
+}
+
+ul li a.active {
+    background-color: #89600d;
+}
+
+/* Slideshow */
+
+.mySlides {
+    display: none;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.slideshow-container {
+    max-width: 750px;
+    position: relative;
+    margin: 40px auto 0;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* Slideshow Caption */
+
+.text {
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+    padding: 12px 20px;
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.numbertext {
+    color: white;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: #717171;
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+/* Main Header Section */
+
+.header {
+    padding: 40px;
+    text-align: center;
+    background: white;
+    color: #655337;
+    font-size: 25px;
+    margin-top: 30px;
+}
+
+.header h1 {
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* Biodata Information Layout */
+
+.biodata-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    align-items: stretch;
+}
+
+/* Image Styling */
+
+.profile-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+/* POLAROID FRAME */
+
+.polaroid {
+    background-color: #fff;
+    padding: 15px 15px 35px;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Slightly different angles for each photo */
+
+.biodata-section > div:nth-child(2n+1) .polaroid {
+    transform: rotate(-2deg);
+}
+
+.biodata-section > div:nth-child(4n+1) .polaroid {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Information Box Styling */
+
+.biodata-box {
+    background-color: white;
+    min-height: 300px;
+    padding: 25px;
+    border-radius: 10px;
+    color: #655337;
+    line-height: 1.8;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+}
+
+.biodata-box h2 {
+    text-align: center;
+    color: #806747;
+    font-size: 23px;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #DCC6A1;
+    padding-bottom: 12px;
+}
+
+.biodata-box p {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.biodata-box strong {
+    color: #655337;
+}
+
+/* CLOSING SECTION */
+
+.closing-section {
+    max-width: 950px;
+    margin: 70px auto 50px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(248, 241, 229, 0.88);
+    border: 2px solid #D8BD83;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(91, 62, 35, 0.18);
+    animation: closingFloat 4s ease-in-out infinite;
+}
+
+.closing-section h2 {
+    color: #806747;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.closing-section p {
+    color: #655337;
+    font-size: 18px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.closing-section .closing-quote {
+    color: #A67B3F;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-top: 25px;
+    font-style: italic;
+}
+
+.closing-section .closing-decoration {
+    color: #C69A3B;
+    font-size: 25px;
+    margin-bottom: 15px;
+    letter-spacing: 10px;
+}
+
+@keyframes closingFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Responsive Design */
+
+@media only screen and (max-width: 600px) {
+
+    .prev, .next {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .text {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .biodata-section {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .profile-photo {
+        height: 280px;
+    }
+
+    .biodata-box {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .polaroid {
+        max-width: 380px;
+        padding: 12px 12px 30px;
+    }
+
+    .polaroid img {
+        height: 280px;
+    }
+
+    .closing-section {
+        margin: 45px 15px 35px;
+        padding: 30px 20px;
+    }
+
+    .closing-section h2 {
+        font-size: 22px;
+    }
+
+    .closing-section p {
+        font-size: 16px;
+    }
+
+    .closing-section .closing-quote {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<ul>
+    <li><a href="biodata.html" class="active">BIODATA</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="experience.html">EXPERIENCE</a></li>
+    <li><a href="family.html">FAMILY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li style="float:right"><a href="index.html">HOME</a></li>
+</ul>
+
+<!-- Slideshow Section -->
+
+<div class="slideshow-container">
+
+    <div class="mySlides fade">
+        <div class="numbertext">1 / 3</div>
+        <img src="media/arinah run.jpg" alt="Running">
+        <div class="text">Ineffable</div>
+    </div>
+
+    <div class="mySlides fade">
+        <div class="numbertext">2 / 3</div>
+        <img src="media/orienteering.jpg" alt="Orienteering">
+        <div class="text">Passionate</div>
+    </div>
+
+    <div class="mySlides fade">
+        <div class="numbertext">3 / 3</div>
+        <img src="media/gokart.jpg" alt="Gokart">
+        <div class="text">Cheerful</div>
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+</div>
+
+<br>
+
+<!-- Slideshow Dots -->
+
+<div style="text-align:center">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+
+<!-- Main Header Section -->
+
+<div class="header">
+    <h1>ABOUT MYSELF</h1>
+    <p>Forever the girl who finds peace in nature</p>
+</div>
+
+<!-- Biodata Information Section -->
+
+<div class="biodata-section">
+
+    <!-- Row 1 Left: Personal Photo -->
+
+    <div>
+        <div class="polaroid">
+            <img src="media/belake.jpg"
+                 alt="My Personal Photo">
+        </div>
+    </div>
+
+    <!-- Row 1 Right: About Myself -->
+
+    <div class="biodata-box">
+
+        <h2>ABOUT MYSELF</h2>
+
+        <p><strong>Full Name:</strong> Nur Arinah Naqibah Binti Sulaiman</p>
+
+        <p><strong>Nickname:</strong> Arin, Ina, Niki, Naqib</p>
+
+        <p><strong>Date of Birth:</strong> 2006, June 17</p>
+
+        <p><strong>Hobbies:</strong> Reading, Running, Hiking</p>
+
+    </div>
+
+    <!-- Row 2 Left: My Background -->
+
+    <div class="biodata-box">
+
+        <h2>MY BACKGROUND</h2>
+
+        <p><strong>Place of Birth:</strong> Hospital Temenggong Sultan Ismail, Kulai, Johor</p>
+
+        <p><strong>Birth Order:</strong> The fourth child and the youngest in my family</p>
+
+        <p><strong>Hometown:</strong> Felda Pasir Raja, Kulai, Johor</p>
+
+    </div>
+
+    <!-- Row 2 Right: Background Photo -->
+
+    <div>
+        <div class="polaroid">
+            <img src="media/back.jpg"
+                 alt="My Background Photo">
+        </div>
+    </div>
+
+    <!-- Row 3 Left: Fun Fact Photo -->
+
+    <div>
+        <div class="polaroid">
+            <img src="media/belakang.jpg"
+                 alt="My Interests and Personality">
+        </div>
+    </div>
+
+    <!-- Row 3 Right: Fun Fact About Me -->
+
+    <div class="biodata-box">
+
+        <h2>FUN FACT ABOUT ME</h2>
+
+        <p>
+            <strong>Personality:</strong>
+            Always the girl with strong mindset
+            but also the one who has most sensitive heart.
+        </p>
+
+        <p>
+            <strong>Interests:</strong>
+            A girl who loves adventure,
+            flowers, animals.
+        </p>
+
+        <p>
+            <strong>Dreams:</strong>
+            To be well-traveled, well-educated,
+            do good by others, and live life to its fullest potential.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CLOSING SECTION -->
+
+<div class="closing-section">
+
+    <div class="closing-decoration">✧ ❀ ✧</div>
+
+    <h2>A LITTLE NOTE FROM ME</h2>
+
+    <p>
+        I am just a girl who finds happiness in the little things,
+        peace in nature, and excitement in every new adventure.
+        I believe that every experience, every challenge, and every
+        memory has its own meaning in shaping the person I am today.
+
+        <br><br>
+
+        I may still have a long way to go, but I look forward to
+        discovering more, learning new things, creating beautiful
+        memories, and becoming a better version of myself.
+    </p>
+
+    <div class="closing-quote">
+        "Stay Kind, Stay Sweet, Stay Soft, Stay Kind."
+    </div>
+
+    <div class="closing-decoration">✧ ♡ ✧</div>
+
+</div>
+
+
+<script>
+
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+    showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+
+    let i;
+    let slides = document.getElementsByClassName("mySlides");
+    let dots = document.getElementsByClassName("dot");
+
+    if (n > slides.length) {
+        slideIndex = 1;
+    }
+
+    if (n < 1) {
+        slideIndex = slides.length;
+    }
+
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    for (i = 0; i < dots.length; i++) {
+        dots[i].classList.remove("active");
+    }
+
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

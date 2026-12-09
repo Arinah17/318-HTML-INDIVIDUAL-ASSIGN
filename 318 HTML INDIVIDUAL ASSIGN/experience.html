@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My Experiences</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Georgia, Serif;
+    background-image: url("media/background website.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    margin: 0;
+}
+
+/* NAVIGATION BAR */
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #655337;
+}
+
+ul li {
+    float: left;
+}
+
+ul li a {
+    display: block;
+    color: rgb(229, 222, 206);
+    text-align: center;
+    padding: 25px;
+    text-decoration: none;
+}
+
+ul li a:hover:not(.active) {
+    background-color: #a59a79;
+}
+
+ul li a.active {
+    background-color: #89600d;
+}
+
+/* INTRODUCTION HEADER */
+
+.header {
+    background: #F8F1E5;
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 55px 45px;
+    text-align: center;
+    border: 3px solid #D8BD83;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(91, 62, 35, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: #654321;
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #806344;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating-icons span {
+    position: absolute;
+    display: block;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.icon-book {
+    color: #654321;
+    font-size: 35px;
+    top: 15px;
+    left: 35px;
+    animation: cuteFloat 4s ease-in-out infinite;
+}
+
+.icon-pencil {
+    color: #D4A017;
+    font-size: 42px;
+    top: 45px;
+    right: 45px;
+    animation: cuteFloat 5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.icon-cap {
+    color: #A67B5B;
+    font-size: 38px;
+    bottom: 25px;
+    left: 65px;
+    animation: cuteFloat 4.5s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.icon-star {
+    color: #D4A017;
+    font-size: 35px;
+    top: 20px;
+    right: 25%;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.icon-openbook {
+    color: #8B5E3C;
+    font-size: 35px;
+    bottom: 25px;
+    right: 60px;
+    animation: cuteFloat 5s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes cuteFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(20deg);
+    }
+}
+
+.decor-star {
+    position: absolute;
+    color: #D4A017;
+    font-size: 20px;
+    animation: twinkle 2.5s ease-in-out infinite;
+}
+
+.star-one {
+    top: 48%;
+    left: 20%;
+}
+
+.star-two {
+    bottom: 18%;
+    right: 25%;
+    animation-delay: 1s;
+}
+
+/* MAIN TITLE */
+
+.main-title {
+    text-align: center;
+    color: #F5E8D0;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 70px 15px 45px;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 5px #654321;
+    animation: titleAppear 1.5s ease;
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EXPERIENCE LIST */
+
+.experience-list {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+/* EXPERIENCE BOX */
+
+.experience-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: rgba(101, 83, 55, 0.86);
+    border: 3px solid #D8BD83;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 45px;
+    box-shadow: 0 8px 20px rgba(91, 62, 35, 0.25);
+    transition: 0.4s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(91, 62, 35, 0.35);
+}
+
+/* ALTERNATING POSITION */
+
+.experience-card.reverse {
+    flex-direction: row-reverse;
+}
+
+/* IMAGE TABLE */
+
+.image-table {
+    width: 55%;
+    padding: 12px;
+    background: rgba(248, 241, 229, 0.18);
+    border: 2px solid rgba(216, 189, 131, 0.8);
+    border-radius: 12px;
+}
+
+/* IMAGE GRID */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border: 4px solid #E6D5B8;
+    border-radius: 9px;
+    box-shadow: 0 4px 10px rgba(60, 40, 20, 0.2);
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.image-grid img:hover {
+    transform: scale(1.04);
+    border-color: #D4A017;
+}
+
+/* DESCRIPTION BOX */
+
+.experience-content {
+    width: 45%;
+    background: rgba(248, 241, 229, 0.91);
+    border: 2px solid #D8BD83;
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(50, 35, 20, 0.15);
+}
+
+.experience-content .number {
+    color: #A67B5B;
+    font-size: 18px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.experience-content h2 {
+    font-family: Georgia, serif;
+    color: #654321;
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.experience-content p {
+    color: #806344;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* BUTTON */
+
+.experience-btn {
+    display: inline-block;
+    background: #C6A77B;
+    color: #5C4029;
+    padding: 13px 25px;
+    margin-top: 15px;
+    border: 2px solid #E6D5B8;
+    border-radius: 7px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: default;
+    box-shadow: 0 4px 8px rgba(60, 40, 20, 0.15);
+    transition: 0.3s ease;
+}
+
+.experience-btn:hover {
+    background: #D8BD95;
+    color: #654321;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(60, 40, 20, 0.2);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #F5E8D0;
+    font-family: 'Lobster', cursive;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 70px 15px 35px;
+    text-shadow: 2px 3px 5px #654321;
+    animation: footerFloat 3s ease-in-out infinite;
+}
+
+@keyframes footerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =================================
+   W3SCHOOLS LIGHTBOX
+================================= */
+
+/* MODAL BACKGROUND */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding: 55px 15px 20px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(35, 25, 15, 0.96);
+}
+
+/* MODAL CONTENT */
+
+.modal-content {
+    position: relative;
+    background-color: #F8F1E5;
+    margin: auto;
+    padding: 0;
+    width: 90%;
+    max-width: 1000px;
+    border: 4px solid #D8BD83;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* CLOSE BUTTON */
+
+.close {
+    color: #F5E8D0;
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #D4A017;
+    text-decoration: none;
+}
+
+/* SLIDES */
+
+.mySlides {
+    display: none;
+    position: relative;
+    background: #302316;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 550px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+/* NUMBER TEXT */
+
+.numbertext {
+    color: #F5E8D0;
+    font-size: 14px;
+    padding: 12px 16px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(70, 50, 30, 0.75);
+    border-radius: 0 0 8px 0;
+    z-index: 2;
+}
+
+/* PREVIOUS AND NEXT BUTTONS */
+
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 45%;
+    width: auto;
+    padding: 16px;
+    color: #F5E8D0;
+    font-weight: bold;
+    font-size: 25px;
+    transition: 0.3s ease;
+    user-select: none;
+    background-color: rgba(101, 83, 55, 0.75);
+    border-radius: 5px;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: #D4A017;
+    color: #4A3523;
+}
+
+/* CAPTION */
+
+.caption-container {
+    text-align: center;
+    background-color: #655337;
+    padding: 12px 16px;
+    color: #F5E8D0;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+#caption {
+    margin: 0;
+}
+
+/* THUMBNAILS */
+
+.thumbnail-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    background: #F8F1E5;
+    padding: 10px;
+}
+
+.thumbnail-column {
+    width: 100%;
+}
+
+.demo {
+    width: 100%;
+    height: 75px;
+    object-fit: cover;
+    opacity: 0.55;
+    cursor: pointer;
+    border: 2px solid #D8BD83;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.active,
+.demo:hover {
+    opacity: 1;
+    border: 3px solid #89600d;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 900px) {
+
+    .experience-card {
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .image-grid {
+        gap: 8px;
+    }
+
+    .image-grid img {
+        height: 135px;
+    }
+
+    .experience-content {
+        padding: 18px 12px;
+    }
+
+    .experience-content h2 {
+        font-size: 21px;
+    }
+
+    .experience-content p {
+        font-size: 15px;
+    }
+
+    .mySlides img {
+        height: 450px;
+    }
+
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 700px) {
+
+    ul li {
+        float: none;
+        width: 100%;
+    }
+
+    ul li a {
+        padding: 15px;
+    }
+
+    .header {
+        margin: 30px 15px;
+        padding: 40px 20px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .header p {
+        font-size: 15px;
+    }
+
+    .main-title {
+        font-size: 26px;
+    }
+
+    .footer {
+        font-size: 27px;
+    }
+
+    .experience-card,
+    .experience-card.reverse {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .image-table {
+        width: 100%;
+    }
+
+    .image-grid img {
+        height: 140px;
+    }
+
+    .experience-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .experience-content h2 {
+        font-size: 22px;
+    }
+
+    .experience-content p {
+        font-size: 15px;
+    }
+
+    .mySlides img {
+        height: 350px;
+    }
+
+    .thumbnail-row {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .demo {
+        height: 65px;
+    }
+
+    .modal {
+        padding-top: 60px;
+    }
+
+    .close {
+        top: 10px;
+        right: 20px;
+    }
+
+    .prev,
+    .next {
+        font-size: 20px;
+        padding: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<ul>
+    <li><a href="biodata.html">BIODATA</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="experience.html" class="active">EXPERIENCE</a></li>
+    <li><a href="family.html">FAMILY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li style="float:right"><a href="index.html">HOME</a></li>
+</ul>
+
+
+<!-- INTRODUCTION HEADER -->
+
+<div class="header">
+
+    <div class="floating-icons">
+        <span class="icon-book">✿</span>
+        <span class="icon-pencil">✎</span>
+        <span class="icon-cap">✧</span>
+        <span class="icon-star">✦</span>
+        <span class="icon-openbook">❀</span>
+    </div>
+
+    <span class="decor-star star-one">✧</span>
+    <span class="decor-star star-two">✦</span>
+
+    <h1>A Collection of Life Experiences</h1>
+
+    <p>
+        A collection of moments and memories that make up my journey.
+        From the challenges I have faced to the adventures I have embraced,
+        every experience has taught me something new. Through sports,
+        volunteering, travelling, and exploring different opportunities,
+        I continue to discover myself, grow, and create stories worth remembering.
+    </p>
+
+</div>
+
+
+<!-- MAIN TITLE -->
+
+<h1 class="main-title">
+    Little Moments, Lasting Memories
+</h1>
+
+
+<!-- EXPERIENCE LIST -->
+
+<div class="experience-list">
+
+
+    <!-- 01 SPORT -->
+
+    <div class="experience-card">
+
+        <div class="image-table">
+            <div class="image-grid">
+
+                <img src="media/bouldering.jpg" alt="Sport - Bouldering" onclick="openModal();currentSlide(1)">
+                <img src="media/orienterers.jpg" alt="Sport - Orienteering" onclick="openModal();currentSlide(2)">
+                <img src="media/berba.jpg" alt="Sport Activity" onclick="openModal();currentSlide(3)">
+                <img src="media/run.jpg" alt="Sport - Running" onclick="openModal();currentSlide(4)">
+
+            </div>
+        </div>
+
+        <div class="experience-content">
+
+            <div class="number">01 ✧</div>
+
+            <h2>SPORT</h2>
+
+            <p>
+                A journey filled with passion, determination and challenges.
+                Through sports, I have learned the importance of discipline,
+                teamwork, confidence and never giving up on my dreams.
+                Every competition and activity has become a meaningful memory.
+            </p>
+
+            <button type="button" class="experience-btn">
+                MY ADVENTURE'S JOURNEY
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- 02 VOLUNTEERING -->
+
+    <div class="experience-card reverse">
+
+        <div class="image-table">
+            <div class="image-grid">
+
+                <img src="media/anak angkat.jpg" alt="Volunteering - Anak Angkat" onclick="openModal();currentSlide(5)">
+                <img src="media/briged.jpg" alt="Volunteering - Briged" onclick="openModal();currentSlide(6)">
+                <img src="media/sukare.jpg" alt="Volunteering Activity" onclick="openModal();currentSlide(7)">
+                <img src="media/suka.jpg" alt="Volunteering Memories" onclick="openModal();currentSlide(8)">
+
+            </div>
+        </div>
+
+        <div class="experience-content">
+
+            <div class="number">02 ✧</div>
+
+            <h2>VOLUNTEERING</h2>
+
+            <p>
+                Every little act of kindness creates a meaningful difference.
+                Through volunteering, I have had the opportunity to meet
+                new people, help others and take part in activities that
+                bring happiness and positive experiences to the community.
+            </p>
+
+            <button type="button" class="experience-btn">
+                SHARING KINDNESS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- 03 TRAVEL -->
+
+    <div class="experience-card">
+
+        <div class="image-table">
+            <div class="image-grid">
+
+                <img src="media/pahang.jpg" alt="Travel - Pahang" onclick="openModal();currentSlide(9)">
+                <img src="media/terengganu.jpg" alt="Travel - Terengganu" onclick="openModal();currentSlide(10)">
+                <img src="media/n9.jpg" alt="Travel - Negeri Sembilan" onclick="openModal();currentSlide(11)">
+                <img src="media/melaka.jpg" alt="Travel - Melaka" onclick="openModal();currentSlide(12)">
+
+            </div>
+        </div>
+
+        <div class="experience-content">
+
+            <div class="number">03 ✧</div>
+
+            <h2>TRAVEL</h2>
+
+            <p>
+                This year, I have explored four states: Pahang, Terengganu,
+                Negeri Sembilan, and Melaka. Every journey brings different
+                adventures, beautiful scenery and unforgettable memories
+                that I will always treasure along the way.
+            </p>
+
+            <button type="button" class="experience-btn">
+                VALUABLE SCENERY
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- 04 PERSONAL GROWTH -->
+
+    <div class="experience-card reverse">
+
+        <div class="image-table">
+            <div class="image-grid">
+
+                <img src="media/intern.jpg" alt="Personal Growth - Internship" onclick="openModal();currentSlide(13)">
+                <img src="media/brigeds.jpg" alt="Personal Growth Experience" onclick="openModal();currentSlide(14)">
+                <img src="media/rempuh.jpg" alt="Personal Growth Activity" onclick="openModal();currentSlide(15)">
+                <img src="media/komander.jpg" alt="Personal Growth - Komander" onclick="openModal();currentSlide(16)">
+
+            </div>
+        </div>
+
+        <div class="experience-content">
+
+            <div class="number">04 ✧</div>
+
+            <h2>PERSONAL GROWTH</h2>
+
+            <p>
+                "Everything happens for a reason."
+                Trust that every moment is guiding you towards a wiser,
+                stronger, and better version of yourself.
+            </p>
+
+            <button type="button" class="experience-btn">
+                PERSONAL GROWTH
+            </button>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+    <p>✧ Every experience becomes a part of my story. ✧</p>
+</div>
+
+
+<!-- =================================
+     W3SCHOOLS LIGHTBOX MODAL
+================================= -->
+
+<div id="myModal" class="modal">
+
+    <span class="close cursor" onclick="closeModal()">&times;</span>
+
+    <div class="modal-content">
+
+
+        <!-- SLIDE 1 - 4 : SPORT -->
+
+        <div class="mySlides">
+            <div class="numbertext">1 / 16 - SPORT</div>
+            <img src="media/bouldering.jpg" alt="Sport - Bouldering">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">2 / 16 - SPORT</div>
+            <img src="media/orienterers.jpg" alt="Sport - Orienteering">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">3 / 16 - SPORT</div>
+            <img src="media/berba.jpg" alt="Sport Activity">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">4 / 16 - SPORT</div>
+            <img src="media/run.jpg" alt="Sport - Running">
+        </div>
+
+
+        <!-- SLIDE 5 - 8 : VOLUNTEERING -->
+
+        <div class="mySlides">
+            <div class="numbertext">5 / 16 - VOLUNTEERING</div>
+            <img src="media/anak angkat.jpg" alt="Volunteering - Anak Angkat">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">6 / 16 - VOLUNTEERING</div>
+            <img src="media/briged.jpg" alt="Volunteering - Briged">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">7 / 16 - VOLUNTEERING</div>
+            <img src="media/sukare.jpg" alt="Volunteering Activity">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">8 / 16 - VOLUNTEERING</div>
+            <img src="media/suka.jpg" alt="Volunteering Memories">
+        </div>
+
+
+        <!-- SLIDE 9 - 12 : TRAVEL -->
+
+        <div class="mySlides">
+            <div class="numbertext">9 / 16 - TRAVEL</div>
+            <img src="media/pahang.jpg" alt="Travel - Pahang">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">10 / 16 - TRAVEL</div>
+            <img src="media/terengganu.jpg" alt="Travel - Terengganu">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">11 / 16 - TRAVEL</div>
+            <img src="media/n9.jpg" alt="Travel - Negeri Sembilan">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">12 / 16 - TRAVEL</div>
+            <img src="media/melaka.jpg" alt="Travel - Melaka">
+        </div>
+
+
+        <!-- SLIDE 13 - 16 : PERSONAL GROWTH -->
+
+        <div class="mySlides">
+            <div class="numbertext">13 / 16 - PERSONAL GROWTH</div>
+            <img src="media/intern.jpg" alt="Personal Growth - Internship">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">14 / 16 - PERSONAL GROWTH</div>
+            <img src="media/brigeds.jpg" alt="Personal Growth Experience">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">15 / 16 - PERSONAL GROWTH</div>
+            <img src="media/rempuh.jpg" alt="Personal Growth Activity">
+        </div>
+
+        <div class="mySlides">
+            <div class="numbertext">16 / 16 - PERSONAL GROWTH</div>
+            <img src="media/komander.jpg" alt="Personal Growth - Komander">
+        </div>
+
+
+        <!-- PREVIOUS AND NEXT BUTTONS -->
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+
+        <!-- CAPTION -->
+
+        <div class="caption-container">
+            <p id="caption"></p>
+        </div>
+
+
+        <!-- THUMBNAIL IMAGES -->
+
+        <div class="thumbnail-row">
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/bouldering.jpg" onclick="currentSlide(1)" alt="Sport - Bouldering">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/orienterers.jpg" onclick="currentSlide(2)" alt="Sport - Orienteering">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/berba.jpg" onclick="currentSlide(3)" alt="Sport Activity">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/run.jpg" onclick="currentSlide(4)" alt="Sport - Running">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/anak angkat.jpg" onclick="currentSlide(5)" alt="Volunteering - Anak Angkat">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/briged.jpg" onclick="currentSlide(6)" alt="Volunteering - Briged">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/sukare.jpg" onclick="currentSlide(7)" alt="Volunteering Activity">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/suka.jpg" onclick="currentSlide(8)" alt="Volunteering Memories">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/pahang.jpg" onclick="currentSlide(9)" alt="Travel - Pahang">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/terengganu.jpg" onclick="currentSlide(10)" alt="Travel - Terengganu">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/n9.jpg" onclick="currentSlide(11)" alt="Travel - Negeri Sembilan">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/melaka.jpg" onclick="currentSlide(12)" alt="Travel - Melaka">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/intern.jpg" onclick="currentSlide(13)" alt="Personal Growth - Internship">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/brigeds.jpg" onclick="currentSlide(14)" alt="Personal Growth Experience">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/rempuh.jpg" onclick="currentSlide(15)" alt="Personal Growth Activity">
+            </div>
+
+            <div class="thumbnail-column">
+                <img class="demo cursor" src="media/komander.jpg" onclick="currentSlide(16)" alt="Personal Growth - Komander">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT FOR LIGHTBOX -->
+
+<script>
+
+var slideIndex = 1;
+
+
+/* OPEN MODAL */
+
+function openModal() {
+    document.getElementById("myModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal() {
+    document.getElementById("myModal").style.display = "none";
+    document.body.style.overflow = "";
+}
+
+
+/* NEXT AND PREVIOUS SLIDES */
+
+function plusSlides(n) {
+    showSlides(slideIndex += n);
+}
+
+
+/* SELECT CURRENT SLIDE */
+
+function currentSlide(n) {
+    showSlides(slideIndex = n);
+}
+
+
+/* DISPLAY SLIDES */
+
+function showSlides(n) {
+
+    var i;
+
+    var slides = document.getElementsByClassName("mySlides");
+
+    var dots = document.getElementsByClassName("demo");
+
+    var captionText = document.getElementById("caption");
+
+
+    if (n > slides.length) {
+        slideIndex = 1;
+    }
+
+    if (n < 1) {
+        slideIndex = slides.length;
+    }
+
+
+    /* HIDE ALL SLIDES */
+
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+
+    /* REMOVE ACTIVE THUMBNAIL */
+
+    for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+    }
+
+
+    /* SHOW SELECTED SLIDE */
+
+    slides[slideIndex - 1].style.display = "block";
+
+
+    /* HIGHLIGHT SELECTED THUMBNAIL */
+
+    dots[slideIndex - 1].className += " active";
+
+
+    /* UPDATE CAPTION */
+
+    captionText.innerHTML = dots[slideIndex - 1].alt;
+
+}
+
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+window.addEventListener("click", function(event) {
+
+    var modal = document.getElementById("myModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+
+});
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+
+    var modal = document.getElementById("myModal");
+
+    if (modal.style.display === "block") {
+
+        if (event.key === "ArrowRight") {
+            plusSlides(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            plusSlides(-1);
+        }
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

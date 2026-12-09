@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My Family</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", Georgia, Serif;
+    background-image: url("media/background website.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
+/* NAVIGATION BAR */
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #655337;
+}
+
+ul li {
+    float: left;
+}
+
+ul li a {
+    display: block;
+    color: rgb(229, 222, 206);
+    text-align: center;
+    padding: 25px;
+    text-decoration: none;
+}
+
+ul li a:hover:not(.active) {
+    background-color: #a59a79;
+}
+
+ul li a.active {
+    background-color: #89600d;
+}
+
+/* MAIN HEADER */
+.header {
+    width: 85%;
+    max-width: 1150px;
+    margin: 65px auto 35px;
+    padding: 40px;
+    text-align: center;
+    background: rgba(91, 68, 39, .78);
+    border: 2px solid rgba(226, 207, 169, .7);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.header h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 48px;
+    color: #f1e5ce;
+    letter-spacing: 3px;
+    margin: 0 0 18px;
+}
+
+.header p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e8d8bb;
+}
+
+/* SECTION TITLE */
+.section-title {
+    width: 85%;
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 30px;
+    text-align: center;
+    background: rgba(91, 68, 39, .78);
+    border: 2px solid rgba(226, 207, 169, .7);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.section-title h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #f1e5ce;
+    margin: 0 0 12px;
+}
+
+.section-title p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f1e5ce;
+    line-height: 1.8;
+    margin: 0;
+    letter-spacing: .3px;
+}
+
+/* FAMILY PHOTO SECTION */
+.family-container {
+    width: 85%;
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 35px;
+    background: rgba(91, 68, 39, .78);
+    border: 2px solid rgba(226, 207, 169, .7);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.family-heading {
+    text-align: center;
+    color: #f1e5ce;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.family-quote {
+    text-align: center;
+    color: #e8d8bb;
+    font-size: 17px;
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.family-photo {
+    width: 75%;
+    max-width: 750px;
+    height: 380px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid #e0cba6;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+    cursor: pointer;
+    transition: .4s;
+}
+
+.family-photo:hover {
+    transform: scale(1.01);
+}
+
+/* FAMILY BIODATA */
+.biodata-container {
+    width: 85%;
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 40px;
+    background: rgba(91, 68, 39, .78);
+    border: 2px solid rgba(226, 207, 169, .7);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.biodata-title {
+    text-align: center;
+    color: #f1e5ce;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.biodata-intro {
+    text-align: center;
+    color: #e8d8bb;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 auto 35px;
+    max-width: 800px;
+}
+
+.biodata-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.biodata-card {
+    background: rgba(239, 225, 202, .93);
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #d8c19b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    transition: .3s;
+}
+
+.biodata-card:hover {
+    transform: translateY(-5px);
+    background: rgba(247, 237, 219, .97);
+}
+
+.biodata-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+    color: #725331;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #b99a6b;
+    padding-bottom: 10px;
+}
+
+.biodata-card p {
+    color: #5c4b35;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 7px 0;
+}
+
+.biodata-card strong {
+    color: #795b34;
+}
+
+/* CENTER THE LAST CARD */
+.biodata-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 12.5px);
+    justify-self: center;
+}
+
+/* CLOSING MESSAGE */
+.closing-box {
+    width: 80%;
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+    background: rgba(238, 225, 203, .85);
+    border: 2px solid #b99a6b;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+}
+
+.closing-box p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #695438;
+    line-height: 1.9;
+    letter-spacing: .3px;
+    font-style: normal;
+    margin: 0;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #f1e5ce;
+    font-family: "Lobster", cursive;
+    font-size: 34px;
+    animation: floating 3s ease-in-out infinite;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, .45);
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .93);
+}
+
+.lightbox img {
+    display: block;
+    margin: auto;
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 3px solid #e0cba6;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1e5ce;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #c8a66a;
+}
+
+.caption {
+    text-align: center;
+    color: #f1e5ce;
+    font-size: 18px;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    ul li {
+        float: none;
+    }
+
+    ul li a {
+        padding: 15px;
+    }
+
+    .header,
+    .section-title,
+    .family-container,
+    .biodata-container {
+        width: 92%;
+        padding: 22px;
+    }
+
+    .header {
+        margin-top: 35px;
+    }
+
+    .header h1 {
+        font-size: 36px;
+    }
+
+    .header p {
+        font-size: 16px;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+
+    .section-title p {
+        font-size: 14px;
+    }
+
+    .family-heading,
+    .biodata-title {
+        font-size: 25px;
+    }
+
+    .family-photo {
+        width: 100%;
+        height: 280px;
+    }
+
+    .biodata-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .biodata-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .closing-box {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .closing-box p {
+        font-size: 14px;
+    }
+
+    .footer {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<ul>
+    <li><a href="biodata.html">BIODATA</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="experience.html">EXPERIENCE</a></li>
+    <li><a href="family.html" class="active">FAMILY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li style="float:right"><a href="index.html">HOME</a></li>
+</ul>
+
+<!-- MAIN HEADER -->
+<div class="header">
+    <h1>MY FAMILY</h1>
+    <p>
+        Behind every little achievement and every step of my journey,
+        there is some people who has always been part of my story.
+        They are my greatest supporters system, my source of strength,
+        and the people who make every moment in life more meaningful.
+        No matter where life takes me, family will always be my home.
+    </p>
+</div>
+
+<!-- SECTION TITLE -->
+<div class="section-title">
+    <h2>The People Behind My Story</h2>
+    <p>
+        A collection of love, laughter, memories, and moments
+        that I will always treasure.
+    </p>
+</div>
+
+<!-- FAMILY PHOTO -->
+<div class="family-container">
+    <h2 class="family-heading">MY DEAREST FAMILY</h2>
+    <p class="family-quote">
+        Different hearts, one home, and countless memories to treasure.
+    </p>
+
+    <img src="media/sulaiman's.jpg"
+         alt="My Dearest Family"
+         class="family-photo"
+         onclick="openLightbox()">
+</div>
+
+<!-- FAMILY BIODATA -->
+<div class="biodata-container">
+    <h2 class="biodata-title">GET TO KNOW MY FAMILY</h2>
+
+    <p class="biodata-intro">
+        Every member of my family has a special place in my heart.
+        Each of them brings something meaningful into my life,
+        making our little family unique in its own beautiful way.
+    </p>
+
+    <div class="biodata-grid">
+
+        <div class="biodata-card">
+            <h3>MY FATHER</h3>
+            <p><strong>Name:</strong> Sulaiman Bin Abd Samad</p>
+            <p><strong>Age:</strong> 57 Years Old</p>
+            <p><strong>Occupation:</strong> Bus's Driver</p>
+            <p>
+                The only man who can sacrifice everything for me
+            </p>
+        </div>
+
+        <div class="biodata-card">
+            <h3>MY MOTHER</h3>
+            <p><strong>Name:</strong> Hamidah Binti Jastan</p>
+            <p><strong>Age:</strong> 53 Years Old</p>
+            <p><strong>Occupation:</strong> Housewife</p>
+            <p>
+                The only woman who always give the best comfort
+            </p>
+        </div>
+
+        <div class="biodata-card">
+            <h3>MY ELDEST SISTER</h3>
+            <p><strong>Name:</strong> Nur Adibah Diyanah Binti Sulaiman</p>
+            <p><strong>Age:</strong> 30 Years Old</p>
+            <p><strong>Occupation:</strong> Clerk</p>
+            <p>
+                My biggest supporters
+            </p>
+        </div>
+
+        <div class="biodata-card">
+            <h3>MY SECOND SISTER</h3>
+            <p><strong>Name:</strong> Nur Afiqah Syuhaidah Binti Sulaiman</p>
+            <p><strong>Age:</strong> 22 Years Old</p>
+            <p><strong>Occupation:</strong> Clinic assistant</p>
+            <p>
+                My Bestfriend
+            </p>
+        </div>
+
+        <div class="biodata-card">
+            <h3>MY OLDER BROTHER</h3>
+            <p><strong>Name:</strong> Muhammad Taufiq Bin Sulaiman </p>
+            <p><strong>Age:</strong> 27 Years Old</p>
+            <p><strong>Occupation:</strong> Bus's Driver</p>
+            <p>
+                My Biggest Listener
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- CLOSING MESSAGE -->
+<div class="closing-box">
+    <p>
+        "In every chapter of my life, they remain the people I call home.
+        My first supporters, my greatest blessings, and my forever family."
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    ✧ Family is where my story begins. ✧
+</div>
+
+<!-- LIGHTBOX -->
+<div id="myLightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImage" src="" alt="My Dearest Family">
+    <div class="caption">My Dearest Family</div>
+</div>
+
+<script>
+function openLightbox() {
+    document.getElementById("myLightbox").style.display = "block";
+
+    document.getElementById("lightboxImage").src =
+        document.querySelector(".family-photo").src;
+}
+
+function closeLightbox() {
+    document.getElementById("myLightbox").style.display = "none";
+}
+
+document.getElementById("myLightbox").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -212,7 +212,7 @@ ul li a.active {
     display: block;
 }
 
-/* Slightly different angles for each photo */
+/* Slightly Different Angles */
 
 .biodata-section > div:nth-child(2n+1) .polaroid {
     transform: rotate(-2deg);
@@ -255,6 +255,26 @@ ul li a.active {
 
 .biodata-box strong {
     color: #655337;
+}
+
+/* ORDERED LIST STYLING */
+
+.biodata-box ol {
+    padding-left: 30px;
+    margin-top: 15px;
+}
+
+.biodata-box ol li {
+    font-size: 17px;
+    color: #655337;
+    line-height: 1.8;
+    padding-left: 8px;
+    margin-bottom: 10px;
+}
+
+.biodata-box ol li::marker {
+    color: #A67B3F;
+    font-weight: bold;
 }
 
 /* CLOSING SECTION */
@@ -457,13 +477,15 @@ ul li a.active {
 
         <h2>ABOUT MYSELF</h2>
 
-        <p><strong>Full Name:</strong> Nur Arinah Naqibah Binti Sulaiman</p>
+        <ol>
+            <li><strong>Full Name:</strong> Nur Arinah Naqibah Binti Sulaiman</li>
 
-        <p><strong>Nickname:</strong> Arin, Ina, Niki, Naqib</p>
+            <li><strong>Nickname:</strong> Arin, Ina, Niki, Naqib</li>
 
-        <p><strong>Date of Birth:</strong> 2006, June 17</p>
+            <li><strong>Date of Birth:</strong> 2006, June 17</li>
 
-        <p><strong>Hobbies:</strong> Reading, Running, Hiking</p>
+            <li><strong>Hobbies:</strong> Reading, Running, Hiking</li>
+        </ol>
 
     </div>
 
@@ -473,11 +495,13 @@ ul li a.active {
 
         <h2>MY BACKGROUND</h2>
 
-        <p><strong>Place of Birth:</strong> Hospital Temenggong Sultan Ismail, Kulai, Johor</p>
+        <ol>
+            <li><strong>Place of Birth:</strong> Hospital Temenggong Sultan Ismail, Kulai, Johor</li>
 
-        <p><strong>Birth Order:</strong> The fourth child and the youngest in my family</p>
+            <li><strong>Birth Order:</strong> The fourth child and the youngest in my family</li>
 
-        <p><strong>Hometown:</strong> Felda Pasir Raja, Kulai, Johor</p>
+            <li><strong>Hometown:</strong> Felda Pasir Raja, Kulai, Johor</li>
+        </ol>
 
     </div>
 
@@ -555,7 +579,6 @@ ul li a.active {
     <div class="closing-decoration">✧ ♡ ✧</div>
 
 </div>
-
 
 <script>
 

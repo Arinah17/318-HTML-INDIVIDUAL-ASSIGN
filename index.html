@@ -1,236 +1,637 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>My Personal Space</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body {font-family: "Times New Roman", Georgia, Serif;
-      background-color: rgb(236, 236, 213);
-    margin: 0;
-  padding: 0;}
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Playfair Display";
-  letter-spacing: 5px;
-}
+    <title>My Personal Space</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <style>
 
-h2, p {
-  margin: 10px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: #655337;
-}
+        body {
+            font-family: "Times New Roman", Georgia, Serif;
+            background-color: rgb(236, 236, 213);
+            margin: 0;
+            padding: 0;
+            color: #5c5045;
+        }
 
-ul li {
-  float: left;
-}
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Playfair Display", Georgia, serif;
+            letter-spacing: 5px;
+        }
 
-ul li a {
-  display: block;
-  color: rgb(229, 222, 206);
-  text-align: center;
-  padding: 25px 25px;
-  text-decoration: none;
-}
+        h2, p {
+            margin: 10px;
+        }
 
-ul li a:hover:not(.active) {
-  background-color: #a59a79;
-}
+        /* NAVIGATION BAR */
+        .navbar {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #655337;
+        }
 
-ul li a.active {
-  background-color: #89600d;
-}
+        .navbar li {
+            float: left;
+        }
 
-.container {
-    position: relative;
-    text-align: center;
-    color:beige;
-    font-size: 30px;
-}
+        .navbar li a {
+            display: block;
+            color: rgb(229, 222, 206);
+            text-align: center;
+            padding: 25px;
+            text-decoration: none;
+        }
 
-.centered {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
+        .navbar li a:hover:not(.active) {
+            background-color: #a59a79;
+        }
 
-</style>
+        .navbar li a.active {
+            background-color: #89600d;
+        }
+
+        /* REAL-TIME DIGITAL CLOCK */
+        .clock-section {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: #e7dcc7;
+            border-bottom: 2px solid #b99a6b;
+        }
+
+        .clock-title {
+            font-family: "Dancing Script", cursive;
+            font-size: 30px;
+            color: #765638;
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+        }
+
+        #digitalClock {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: #655337;
+            letter-spacing: 3px;
+        }
+
+        #currentDate {
+            font-family: "Times New Roman", serif;
+            font-size: 16px;
+            color: #806344;
+            margin-top: 8px;
+        }
+
+        .accessibility-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9999;
+            width: 250px;
+            background-color: #f8f1e5;
+            border: 2px solid #b99a6b;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(60, 40, 20, 0.25);
+        }
+
+        .accessibility-panel h3 {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: 1px;
+            color: #655337;
+            text-align: center;
+            margin: 5px 0 12px;
+        }
+
+        .accessibility-panel button {
+            width: 100%;
+            padding: 9px;
+            margin: 4px 0;
+            border: 1px solid #a58a60;
+            border-radius: 6px;
+            background-color: #e7dcc7;
+            color: #55432e;
+            font-family: "Times New Roman", serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .accessibility-panel button:hover {
+            background-color: #cbb58f;
+        }
+
+        .accessibility-toggle {
+            background-color: #655337 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .accessibility-content {
+            display: block;
+        }
+
+        .accessibility-content.hidden {
+            display: none;
+        }
+
+        /* HIGH CONTRAST MODE */
+        body.high-contrast {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        body.high-contrast .clock-section,
+        body.high-contrast .accessibility-panel,
+        body.high-contrast .accessibility-panel button {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #ffff00 !important;
+        }
+
+        body.high-contrast #digitalClock,
+        body.high-contrast #currentDate,
+        body.high-contrast .clock-title,
+        body.high-contrast h1,
+        body.high-contrast h5,
+        body.high-contrast p {
+            color: #ffff00 !important;
+        }
+
+        body.high-contrast .navbar {
+            background-color: #000 !important;
+            border-bottom: 2px solid #ffff00;
+        }
+
+        body.high-contrast .navbar a {
+            color: #ffff00 !important;
+        }
+
+        /* HOME BANNER */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            text-align: center;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 470px;
+            object-fit: cover;
+        }
+
+        .banner-title {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 50px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            white-space: nowrap;
+            text-shadow: 2px 2px 5px black;
+            margin: 0;
+        }
+
+        /* NAME */
+        .my-name {
+            width: 100%;
+            text-align: center;
+            margin: 0 auto;
+            font-family: "Dancing Script", cursive;
+            font-size: 40px;
+            font-weight: 700;
+            color: #524941;
+            letter-spacing: 1px;
+        }
+
+        /* VIDEO */
+        .heading-video {
+            display: block;
+            width: 950px;
+            max-width: 100%;
+            height: 500px;
+            margin: auto;
+            object-fit: cover;
+        }
+
+        /* ABOUT ME */
+        .about-section {
+            text-align: center;
+            max-width: 1000px;
+            margin: auto;
+            padding: 64px 15px;
+        }
+
+        .about-section h1 {
+            font-family: "Dancing Script", cursive;
+            font-size: 50px;
+            color: #765638;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .about-section p {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            line-height: 2;
+            color: #5c5045;
+            text-align: center;
+            margin: auto;
+            max-width: 800px;
+        }
+
+        /* THREE PICTURES SECTION */
+        .picture-section {
+            background-image: url('media/download (3).jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 30px 15px;
+            width: 100%;
+        }
+
+        .picture-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .picture-row img {
+            width: 30%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* BOTTOM MESSAGE */
+        .bottom-message {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .bottom-message li {
+            float: none;
+        }
+
+        .bottom-message a {
+            display: block;
+            background-color: #655337;
+            color: rgb(229, 222, 206);
+            padding: 25px 15px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .bottom-message a:hover {
+            background-color: #a59a79;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 768px) {
+
+            .navbar li {
+                float: none;
+                width: 100%;
+            }
+
+            .banner-title {
+                font-size: 25px;
+                white-space: normal;
+            }
+
+            .my-name {
+                font-size: 30px;
+            }
+
+            .heading-video {
+                height: 300px;
+            }
+
+            .about-section h1 {
+                font-size: 35px;
+            }
+
+            .picture-row {
+                flex-direction: column;
+            }
+
+            .picture-row img {
+                width: 90%;
+                height: 250px;
+            }
+
+            .accessibility-panel {
+                width: 210px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            #digitalClock {
+                font-size: 28px;
+            }
+        }
+
+    </style>
 </head>
-<body>
-
-<ul>
-  <li><a href="biodata.html">BIODATA</a></li>
-  <li><a href="education.html">EDUCATION</a></li>
-  <li><a href="experience.html">EXPERIENCE</a></li>
-  <li><a href="family.html">FAMILY</a></li>
-  <li><a href="gallery.html">GALLERY</a></li>
-  <li style="float:right"><a href="index.html" class="active">HOME</a></li>
-</ul>
-
-</style>
-</head>
-<body>
-
-<!-- Background Image -->
-<div class="w3-display-container"
-     style="width:100%; height:550px;">
-
-  <!-- Flower Background -->
-  <img src="media/background heading.jpg"
-       style="width:100%; height:470px; object-fit:cover;">
-
-  <!-- Center Text Inside Image -->
-  <div class="w3-display-middle"
-       style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:100%; text-align:center;">
-
-    <h1 style="color:white;
-               font-family:Georgia, serif;
-               font-size:50px;
-               font-weight:bold;
-               letter-spacing:4px;
-               white-space:nowrap;
-               text-shadow:2px 2px 5px black;
-               margin:0;">
-
-      WELCOME TO ARINAH'S SPACE
-
-    </h1>
-
-  </div>
-
-</div>
 
 <body>
 
-<!-- Google Font: Dancing Script -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- NAVIGATION BAR -->
+    <ul class="navbar">
+        <li><a href="biodata.html">BIODATA</a></li>
+        <li><a href="education.html">EDUCATION</a></li>
+        <li><a href="experience.html">EXPERIENCE</a></li>
+        <li><a href="family.html">FAMILY</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li style="float:right"><a href="index.html" class="active">HOME</a></li>
+    </ul>
 
-<div style="width:100%; text-align:center; margin:0 auto;">
-  <h5 style="font-family:'Dancing Script', cursive;
-             font-size:40px;
-             font-weight:700;
-             color:#524941;
-             text-align:center;
-             letter-spacing:1px;
-             margin:0;">
-    Nur Arinah Naqibah Binti Sulaiman
-  </h5>
-</div>
+    <!-- REAL-TIME DIGITAL CLOCK -->
+    <div class="clock-section">
+
+        <h2 class="clock-title">A Little Moment in Time</h2>
+
+        <div id="digitalClock" aria-live="off">
+            00:00:00
+        </div>
+
+        <div id="currentDate">
+            Loading date...
+        </div>
+
+    </div>
+
+    <!-- ACCESSIBILITY CONTROL -->
+    <div class="accessibility-panel">
+
+        <button type="button"
+                class="accessibility-toggle"
+                onclick="toggleAccessibility()"
+                aria-expanded="true"
+                id="accessibilityToggle">
+            ♿ Accessibility Controls
+        </button>
+
+        <div class="accessibility-content" id="accessibilityContent">
+
+            <h3>Display Settings</h3>
+
+            <button type="button" onclick="changeFontSize(1)">
+                A+ Increase Text
+            </button>
+
+            <button type="button" onclick="changeFontSize(-1)">
+                A- Decrease Text
+            </button>
+
+            <button type="button" onclick="toggleContrast()"
+                    id="contrastButton">
+                ◐ High Contrast: OFF
+            </button>
+
+            <button type="button" onclick="resetAccessibility()">
+                ↻ Reset Settings
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- HOME BANNER -->
+    <div class="banner">
+
+        <img src="media/background heading.jpg"
+             alt="Welcome background">
+
+        <h1 class="banner-title">
+            WELCOME TO ARINAH'S SPACE
+        </h1>
+
+    </div>
+
+    <!-- NAME -->
+    <div style="width:100%; text-align:center; margin:0 auto;">
+
+        <h5 class="my-name">
+            Nur Arinah Naqibah Binti Sulaiman
+        </h5>
+
+    </div>
+
+    <!-- VIDEO -->
+    <video autoplay muted loop controls class="heading-video">
+        <source src="media/video heading.mov" type="video/quicktime">
+        Your browser does not support HTML video.
+    </video>
+
+    <!-- ABOUT ME SECTION -->
+    <div class="about-section">
+
+        <h1>
+            Be Unique, Be Memorable, Be Gentle
+        </h1>
+
+        <p>
+            A little glimpse into who I am,<br>
+            the journey I embrace, and the dreams I hold.<br>
+            A world filled with passions, beautiful memories,<br>
+            and precious moments captured along the way.<br><br>
+
+            I believe that being unique is a beauty of its own,<br>
+            that even the simplest moments can become so precious,<br>
+            and that life is meant to be embraced<br>
+            with kindness, confidence, gratitude, and an open heart.
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- THREE PICTURES SECTION -->
+    <div class="picture-section">
+
+        <div class="picture-row">
+
+            <img src="media/photo_6073252428959650849_w.jpg"
+                 alt="My Photo 1">
+
+            <img src="media/jalan.jpg"
+                 alt="My Photo 2">
+
+            <img src="media/basikal.jpg"
+                 alt="My Photo 3">
+
+        </div>
+
+        <!-- BOTTOM MESSAGE -->
+        <ul class="bottom-message">
+            <li>
+                <a href="biodata.html">
+                    MANY THINGS ABOUT ME ARE WAITING TO BE EXPLORED!!
+                </a>
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- JAVASCRIPT / SCRIPTING -->
+    <script>
+
+        /* REAL-TIME DIGITAL CLOCK */
+        function updateClock() {
+
+            const now = new Date();
+
+            const time = now.toLocaleTimeString("en-MY", {
+                timeZone: "Asia/Kuala_Lumpur",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            });
+
+            const date = now.toLocaleDateString("en-MY", {
+                timeZone: "Asia/Kuala_Lumpur",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("digitalClock").textContent = time;
+
+            document.getElementById("currentDate").textContent = date;
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
 
 
-     <video autoplay muted loop controls
-         style="display:block; width:950px; max-width:100%; height:500px; margin:auto; object-fit:cover;">
-    <source src="media/video heading.mov" type="video/mp4">
-  </video>
+        /* ACCESSIBILITY PANEL */
+        function toggleAccessibility() {
 
-<!-- Google Font: Dancing Script -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+            const content = document.getElementById("accessibilityContent");
+            const toggle = document.getElementById("accessibilityToggle");
 
-<!-- About Me Section -->
-<div class="w3-container w3-padding-64"
-     style="text-align:center; max-width:1000px; margin:auto;">
+            content.classList.toggle("hidden");
 
-  <h1 style="font-family:'Dancing Script', cursive;
-             font-size:50px;
-             color:#765638;
-             font-weight:600;
-             text-align:center;">
-    Be Unique, Be Memorable, Be Gentle
-  </h1>
+            toggle.setAttribute(
+                "aria-expanded",
+                !content.classList.contains("hidden")
+            );
+        }
 
- <p style="font-family:Georgia, serif;
-          font-size:18px;
-          line-height:2;
-          color:#5c5045;
-          text-align:center;
-          margin:auto;
-          max-width:800px;">
 
-  A little glimpse into who I am,<br>
-  the journey I embrace, and the dreams I hold.<br>
-  A world filled with passions, beautiful memories,<br>
-  and precious moments captured along the way.<br><br>
+        /* INCREASE AND DECREASE TEXT SIZE */
+        let fontSizeLevel = 0;
 
-  I believe that being unique is a beauty of its own,<br>
-  that even the simplest moments can become so precious,<br>
-  and that life is meant to be embraced<br>
-  with kindness, confidence, gratitude, and an open heart.
+        function changeFontSize(change) {
 
-</p>
+            const textElements = document.querySelectorAll(
+                "p, h1, h2, h3, h4, h5, h6, a, button, li, span, td, th"
+            );
 
-</div>
+            const newLevel = Math.max(-2, Math.min(4, fontSizeLevel + change));
 
-<br>
+            if (newLevel === fontSizeLevel) {
+                return;
+            }
 
-  <!-- Three Pictures Section with Background -->
-<div style="background-image:url('media/download (3).jpeg');
-            background-size:cover;
-            background-position:center;
-            background-repeat:no-repeat;
-            padding:30px 15px;
-            margin:0;
-            width:100%;
-            box-sizing:border-box;">
-    
-    <!-- Three Pictures in One Row -->
-<div style="display:flex;
-            justify-content:center;
-            align-items:center;
-            gap:25px;
-            width:100%;
-            max-width:1100px;
-            margin:40px auto;">
+            fontSizeLevel = newLevel;
 
-  <img src="media/photo_6073252428959650849_w.jpg"
-       alt="My Photo 1"
-       style="width:30%;
-              height:300px;
-              object-fit:cover;
-              border-radius:10px;">
+            textElements.forEach(function(element) {
 
-  <img src="media/jalan.jpg"
-       alt="My Photo 2"
-       style="width:30%;
-              height:300px;
-              object-fit:cover;
-              border-radius:10px;">
+                if (!element.dataset.originalFontSize) {
+                    element.dataset.originalFontSize =
+                        window.getComputedStyle(element).fontSize;
 
-  <img src="media/basikal.jpg"
-       alt="My Photo 3"
-       style="width:30%;
-              height:300px;
-              object-fit:cover;
-              border-radius:10px;">
+                    element.dataset.originalInlineFontSize =
+                        element.style.fontSize;
+                }
 
-</div>
+                const originalSize = parseFloat(
+                    element.dataset.originalFontSize
+                );
 
-<!-- Centered Thank You Text -->
-<ul style="list-style-type:none;
-           margin:0;
-           padding:0;
-           text-align:center;">
+                const newSize = originalSize + (fontSizeLevel * 2);
 
-<ul>
-  <li style="float:none; text-align:center;">
-    <a href="#home.html" class="active">
-      MANY THINGS ABOUT ME ARE WAITING TO BE EXPLORE!!
-    </a>
-  </li>
-</ul>
+                element.style.fontSize = newSize + "px";
 
-</ul>
+            });
 
-<!-- End page content -->
-</div>
+        }
+
+
+        /* HIGH CONTRAST MODE */
+        function toggleContrast() {
+
+            document.body.classList.toggle("high-contrast");
+
+            const button = document.getElementById("contrastButton");
+
+            if (document.body.classList.contains("high-contrast")) {
+                button.textContent = "◐ High Contrast: ON";
+            } else {
+                button.textContent = "◐ High Contrast: OFF";
+            }
+
+        }
+
+
+        /* RESET ACCESSIBILITY SETTINGS */
+        function resetAccessibility() {
+
+            const textElements = document.querySelectorAll(
+                "p, h1, h2, h3, h4, h5, h6, a, button, li, span, td, th"
+            );
+
+            textElements.forEach(function(element) {
+
+                if (element.dataset.originalFontSize) {
+                    element.style.fontSize =
+                        element.dataset.originalInlineFontSize || "";
+
+                    delete element.dataset.originalFontSize;
+                    delete element.dataset.originalInlineFontSize;
+                }
+
+            });
+
+            fontSizeLevel = 0;
+
+            document.body.classList.remove("high-contrast");
+
+            document.getElementById("contrastButton").textContent =
+                "◐ High Contrast: OFF";
+
+        }
+
+    </script>
 
 </body>
 </html>

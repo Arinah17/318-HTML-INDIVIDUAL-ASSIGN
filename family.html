@@ -2,13 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>My Family</title>
 <meta charset="UTF-8">
+<title>My Family</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -24,6 +25,7 @@ body {
 }
 
 /* NAVIGATION BAR */
+
 ul {
     list-style-type: none;
     margin: 0;
@@ -53,6 +55,7 @@ ul li a.active {
 }
 
 /* MAIN HEADER */
+
 .header {
     width: 85%;
     max-width: 1150px;
@@ -82,6 +85,7 @@ ul li a.active {
 }
 
 /* SECTION TITLE */
+
 .section-title {
     width: 85%;
     max-width: 1150px;
@@ -113,6 +117,7 @@ ul li a.active {
 }
 
 /* FAMILY PHOTO SECTION */
+
 .family-container {
     width: 85%;
     max-width: 1150px;
@@ -161,7 +166,8 @@ ul li a.active {
     transform: scale(1.01);
 }
 
-/* FAMILY BIODATA */
+/* FAMILY BIODATA CONTAINER */
+
 .biodata-container {
     width: 85%;
     max-width: 1150px;
@@ -191,55 +197,80 @@ ul li a.active {
     max-width: 800px;
 }
 
-.biodata-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
+/* ZEBRA STRIPED FAMILY TABLE */
+
+.family-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border: 2px solid #b99a6b;
+    background-color: #F8F1E5;
+    box-shadow: 0 6px 18px rgba(60, 40, 20, 0.18);
 }
 
-.biodata-card {
-    background: rgba(239, 225, 202, .93);
-    padding: 25px;
-    border-radius: 13px;
-    border: 1px solid #d8c19b;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
-    transition: .3s;
+/* TABLE HEADING */
+
+.family-table th {
+    background-color: #655337;
+    color: #F8F1E5;
+    text-align: center;
+    padding: 20px 15px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    border: 1px solid #b99a6b;
 }
 
-.biodata-card:hover {
-    transform: translateY(-5px);
-    background: rgba(247, 237, 219, .97);
-}
+/* TABLE CONTENT */
 
-.biodata-card h3 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 23px;
-    color: #725331;
-    margin-top: 0;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #b99a6b;
-    padding-bottom: 10px;
-}
-
-.biodata-card p {
-    color: #5c4b35;
+.family-table td {
+    text-align: center;
+    padding: 20px 15px;
+    font-family: "Times New Roman", Georgia, serif;
     font-size: 16px;
-    line-height: 1.8;
-    margin: 7px 0;
+    color: #654321;
+    line-height: 1.6;
+    border: 1px solid #e0d0b3;
 }
 
-.biodata-card strong {
-    color: #795b34;
+/* ZEBRA STRIPED EFFECT */
+
+.family-table tbody tr:nth-child(even) {
+    background-color: #EDE0CA;
 }
 
-/* CENTER THE LAST CARD */
-.biodata-card:last-child {
-    grid-column: 1 / -1;
-    width: calc(50% - 12.5px);
-    justify-self: center;
+.family-table tbody tr:nth-child(odd) {
+    background-color: #FBF7EF;
+}
+
+/* HOVER EFFECT */
+
+.family-table tbody tr:hover {
+    background-color: #DCC7A5;
+    transition: 0.3s ease;
+}
+
+/* SPECIAL TEXT */
+
+.member-role {
+    font-weight: bold;
+    color: #795B34;
+    letter-spacing: 0.5px;
+}
+
+.member-name {
+    font-weight: bold;
+    color: #654321;
+}
+
+.member-quote {
+    font-style: italic;
+    color: #806344;
 }
 
 /* CLOSING MESSAGE */
+
 .closing-box {
     width: 80%;
     max-width: 950px;
@@ -264,6 +295,7 @@ ul li a.active {
 }
 
 /* FOOTER */
+
 .footer {
     text-align: center;
     padding: 30px 15px;
@@ -278,12 +310,14 @@ ul li a.active {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-8px);
     }
 }
 
 /* LIGHTBOX */
+
 .lightbox {
     display: none;
     position: fixed;
@@ -327,6 +361,7 @@ ul li a.active {
 }
 
 /* RESPONSIVE */
+
 @media screen and (max-width: 768px) {
 
     ul li {
@@ -375,13 +410,12 @@ ul li a.active {
         height: 280px;
     }
 
-    .biodata-grid {
-        grid-template-columns: 1fr;
+    .biodata-container {
+        overflow-x: auto;
     }
 
-    .biodata-card:last-child {
-        grid-column: auto;
-        width: 100%;
+    .family-table {
+        min-width: 850px;
     }
 
     .closing-box {
@@ -397,12 +431,14 @@ ul li a.active {
         font-size: 27px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- NAVIGATION BAR -->
+
 <ul>
     <li><a href="biodata.html">BIODATA</a></li>
     <li><a href="education.html">EDUCATION</a></li>
@@ -413,29 +449,40 @@ ul li a.active {
 </ul>
 
 <!-- MAIN HEADER -->
+
 <div class="header">
+
     <h1>MY FAMILY</h1>
+
     <p>
         Behind every little achievement and every step of my journey,
-        there is some people who has always been part of my story.
-        They are my greatest supporters system, my source of strength,
+        there are people who have always been part of my story.
+        They are my greatest support system, my source of strength,
         and the people who make every moment in life more meaningful.
         No matter where life takes me, family will always be my home.
     </p>
+
 </div>
 
 <!-- SECTION TITLE -->
+
 <div class="section-title">
+
     <h2>The People Behind My Story</h2>
+
     <p>
         A collection of love, laughter, memories, and moments
         that I will always treasure.
     </p>
+
 </div>
 
 <!-- FAMILY PHOTO -->
+
 <div class="family-container">
+
     <h2 class="family-heading">MY DEAREST FAMILY</h2>
+
     <p class="family-quote">
         Different hearts, one home, and countless memories to treasure.
     </p>
@@ -444,10 +491,13 @@ ul li a.active {
          alt="My Dearest Family"
          class="family-photo"
          onclick="openLightbox()">
+
 </div>
 
 <!-- FAMILY BIODATA -->
+
 <div class="biodata-container">
+
     <h2 class="biodata-title">GET TO KNOW MY FAMILY</h2>
 
     <p class="biodata-intro">
@@ -456,104 +506,146 @@ ul li a.active {
         making our little family unique in its own beautiful way.
     </p>
 
-    <div class="biodata-grid">
+    <!-- ONE ZEBRA STRIPED TABLE -->
 
-        <div class="biodata-card">
-            <h3>MY FATHER</h3>
-            <p><strong>Name:</strong> Sulaiman Bin Abd Samad</p>
-            <p><strong>Age:</strong> 57 Years Old</p>
-            <p><strong>Occupation:</strong> Bus's Driver</p>
-            <p>
-                The only man who can sacrifice everything for me
-            </p>
-        </div>
+    <table class="family-table">
 
-        <div class="biodata-card">
-            <h3>MY MOTHER</h3>
-            <p><strong>Name:</strong> Hamidah Binti Jastan</p>
-            <p><strong>Age:</strong> 53 Years Old</p>
-            <p><strong>Occupation:</strong> Housewife</p>
-            <p>
-                The only woman who always give the best comfort
-            </p>
-        </div>
+        <thead>
+            <tr>
+                <th>NO.</th>
+                <th>FAMILY MEMBER</th>
+                <th>NAME</th>
+                <th>AGE</th>
+                <th>OCCUPATION</th>
+                <th>SPECIAL DESCRIPTION</th>
+            </tr>
+        </thead>
 
-        <div class="biodata-card">
-            <h3>MY ELDEST SISTER</h3>
-            <p><strong>Name:</strong> Nur Adibah Diyanah Binti Sulaiman</p>
-            <p><strong>Age:</strong> 30 Years Old</p>
-            <p><strong>Occupation:</strong> Clerk</p>
-            <p>
-                My biggest supporters
-            </p>
-        </div>
+        <tbody>
 
-        <div class="biodata-card">
-            <h3>MY SECOND SISTER</h3>
-            <p><strong>Name:</strong> Nur Afiqah Syuhaidah Binti Sulaiman</p>
-            <p><strong>Age:</strong> 22 Years Old</p>
-            <p><strong>Occupation:</strong> Clinic assistant</p>
-            <p>
-                My Bestfriend
-            </p>
-        </div>
+            <tr>
+                <td>01</td>
+                <td class="member-role">MY FATHER</td>
+                <td class="member-name">Sulaiman Bin Abd Samad</td>
+                <td>57 Years Old</td>
+                <td>Bus Driver</td>
+                <td class="member-quote">
+                    The only man who can sacrifice everything for me.
+                </td>
+            </tr>
 
-        <div class="biodata-card">
-            <h3>MY OLDER BROTHER</h3>
-            <p><strong>Name:</strong> Muhammad Taufiq Bin Sulaiman </p>
-            <p><strong>Age:</strong> 27 Years Old</p>
-            <p><strong>Occupation:</strong> Bus's Driver</p>
-            <p>
-                My Biggest Listener
-            </p>
-        </div>
+            <tr>
+                <td>02</td>
+                <td class="member-role">MY MOTHER</td>
+                <td class="member-name">Hamidah Binti Jastan</td>
+                <td>53 Years Old</td>
+                <td>Housewife</td>
+                <td class="member-quote">
+                    The woman who always gives me the best comfort.
+                </td>
+            </tr>
 
-    </div>
+            <tr>
+                <td>03</td>
+                <td class="member-role">MY ELDEST SISTER</td>
+                <td class="member-name">Nur Adibah Diyanah Binti Sulaiman</td>
+                <td>30 Years Old</td>
+                <td>Clerk</td>
+                <td class="member-quote">
+                    My biggest supporter.
+                </td>
+            </tr>
+
+            <tr>
+                <td>04</td>
+                <td class="member-role">MY SECOND SISTER</td>
+                <td class="member-name">Nur Afiqah Syuhaidah Binti Sulaiman</td>
+                <td>22 Years Old</td>
+                <td>Clinic Assistant</td>
+                <td class="member-quote">
+                    My best friend.
+                </td>
+            </tr>
+
+            <tr>
+                <td>05</td>
+                <td class="member-role">MY OLDER BROTHER</td>
+                <td class="member-name">Muhammad Taufiq Bin Sulaiman</td>
+                <td>27 Years Old</td>
+                <td>Bus Driver</td>
+                <td class="member-quote">
+                    My biggest listener.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
 </div>
 
 <!-- CLOSING MESSAGE -->
+
 <div class="closing-box">
+
     <p>
         "In every chapter of my life, they remain the people I call home.
         My first supporters, my greatest blessings, and my forever family."
     </p>
+
 </div>
 
 <!-- FOOTER -->
+
 <div class="footer">
     ✧ Family is where my story begins. ✧
 </div>
 
 <!-- LIGHTBOX -->
+
 <div id="myLightbox" class="lightbox">
+
     <span class="close" onclick="closeLightbox()">&times;</span>
+
     <img id="lightboxImage" src="" alt="My Dearest Family">
+
     <div class="caption">My Dearest Family</div>
+
 </div>
 
 <script>
+
 function openLightbox() {
+
     document.getElementById("myLightbox").style.display = "block";
 
     document.getElementById("lightboxImage").src =
         document.querySelector(".family-photo").src;
+
 }
 
 function closeLightbox() {
+
     document.getElementById("myLightbox").style.display = "none";
+
 }
 
 document.getElementById("myLightbox").addEventListener("click", function(event) {
+
     if (event.target === this) {
         closeLightbox();
     }
+
 });
 
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeLightbox();
     }
+
 });
+
 </script>
 
 </body>

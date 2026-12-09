@@ -6,7 +6,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- CURSIVE FONT -->
 <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
 
 <style>
@@ -59,382 +58,258 @@ ul li a.active {
 /* HEADER */
 
 .header {
-    background: #F8F1E5;
+    background-color: #F8F1E5;
     max-width: 1050px;
     margin: 55px auto;
     padding: 45px 35px;
-    text-align: center;
     border: 3px solid #D8BD83;
     border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(91, 62, 35, 0.2);
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(91,62,35,.2);
+    text-align: center;
+    animation: titleAppear 1.2s ease;
 }
 
 .header h1 {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    letter-spacing: 4px;
     color: #654321;
-    margin-bottom: 25px;
+    font-size: 38px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
 }
 
 .header p {
     color: #806344;
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.8;
 }
 
-/* DECORATIVE ANIMATIONS */
+/* MAIN CONTENT */
 
-.floating-icons span {
-    position: absolute;
-    display: block;
-    font-family: Georgia, serif;
-    font-weight: bold;
-    pointer-events: none;
+.container {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 20px;
 }
-
-.icon-book {
-    color: #654321;
-    font-size: 35px;
-    top: 15px;
-    left: 35px;
-    animation: cuteFloat 4s ease-in-out infinite;
-}
-
-.icon-pencil {
-    color: #D4A017;
-    font-size: 42px;
-    top: 45px;
-    right: 45px;
-    animation: cuteFloat 5s ease-in-out infinite;
-    animation-delay: 1s;
-}
-
-.icon-cap {
-    color: #A67B5B;
-    font-size: 38px;
-    bottom: 25px;
-    left: 65px;
-    animation: cuteFloat 4.5s ease-in-out infinite;
-    animation-delay: 2s;
-}
-
-.icon-star {
-    color: #D4A017;
-    font-size: 35px;
-    top: 20px;
-    right: 25%;
-    animation: twinkle 2s ease-in-out infinite;
-}
-
-.icon-openbook {
-    color: #8B5E3C;
-    font-size: 35px;
-    bottom: 25px;
-    right: 60px;
-    animation: cuteFloat 5s ease-in-out infinite;
-    animation-delay: 1.5s;
-}
-
-@keyframes cuteFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(-5deg);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(5deg);
-    }
-}
-
-@keyframes twinkle {
-    0%, 100% {
-        opacity: 0.4;
-        transform: scale(0.8) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.3) rotate(20deg);
-    }
-}
-
-/* SMALL DECORATIVE STARS */
-
-.decor-star {
-    position: absolute;
-    color: #D4A017;
-    font-size: 20px;
-    animation: twinkle 2.5s ease-in-out infinite;
-}
-
-.star-one {
-    top: 48%;
-    left: 20%;
-}
-
-.star-two {
-    bottom: 18%;
-    right: 25%;
-    animation-delay: 1s;
-}
-
-/* MAIN TITLE */
 
 .main-title {
     text-align: center;
-    color: #F5E8D0;
-    font-family: Georgia, serif;
+    color: #FFFFFF;
     font-size: 34px;
-    margin: 70px 15px 45px;
     letter-spacing: 2px;
-    text-shadow: 2px 3px 5px #654321;
+    margin-bottom: 45px;
     animation: titleAppear 1.5s ease;
+    text-shadow: 2px 2px 5px rgba(60, 40, 20, 0.6);
+}
+
+/* EDUCATION CARDS */
+
+.education-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: rgba(248, 241, 229, 0.94);
+    border: 3px solid #D8BD83;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 20px rgba(91,62,35,.2);
+    animation: boxAppear 1.5s ease;
+    transition: 0.4s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(91,62,35,.3);
+}
+
+/* CARD IMAGE */
+
+.education-photo {
+    width: 300px;
+    height: 220px;
+    object-fit: cover;
+    border: 4px solid #D8BD83;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(60, 40, 20, 0.2);
+    transition: 0.4s ease;
+}
+
+.education-photo:hover {
+    transform: scale(1.05);
+    border-color: #D4A017;
+}
+
+/* CARD INFORMATION */
+
+.education-info {
+    flex: 1;
+    padding: 10px;
+}
+
+.education-number {
+    display: inline-block;
+    background-color: #655337;
+    color: #F8F1E5;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.education-info h2 {
+    color: #654321;
+    font-size: 27px;
+    letter-spacing: 1px;
+    margin: 5px 0 15px;
+}
+
+.school-name {
+    color: #795B34;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.education-year {
+    display: inline-block;
+    color: #806344;
+    background-color: #EDE0CA;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.education-description {
+    color: #654321;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #806344;
+    font-family: "Lobster", cursive;
+    font-size: 25px;
+    margin: 55px 15px 40px;
+    animation: footerFloat 3s ease-in-out infinite;
+}
+
+/* DECORATIONS */
+
+.decoration {
+    position: fixed;
+    color: #A67B5B;
+    font-size: 25px;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: -1;
+    animation: cuteFloat 4s ease-in-out infinite;
+}
+
+.decoration.one {
+    top: 25%;
+    left: 3%;
+}
+
+.decoration.two {
+    top: 55%;
+    right: 4%;
+    animation-delay: 1s;
+}
+
+.decoration.three {
+    bottom: 12%;
+    left: 6%;
+    animation-delay: 2s;
+}
+
+.decoration.four {
+    top: 12%;
+    right: 8%;
+    animation-delay: 1.5s;
+}
+
+/* ANIMATIONS */
+
+@keyframes cuteFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 @keyframes titleAppear {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(25px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-/* EDUCATION PATHWAY */
-
-.pathway-section {
-    max-width: 950px;
-    margin: 60px auto;
-    text-align: center;
-    padding: 0 20px;
-}
-
-.pathway-number {
-    width: 65px;
-    height: 65px;
-    background: #D4A017;
-    color: #654321;
-    border: 4px solid #F5E8D0;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-    font-weight: bold;
-    box-shadow: 0 5px 12px rgba(91, 62, 35, 0.25);
-    animation: numberFloat 3s ease-in-out infinite;
-}
-
-@keyframes numberFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-/* EDUCATION BOX */
-
-.pathway-box {
-    background: #F8F1E5;
-    padding: 35px;
-    border-radius: 15px;
-    border: 3px solid #D8BD83;
-    box-shadow: 0 8px 20px rgba(91, 62, 35, 0.2);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    animation: boxAppear 1s ease;
-}
-
-.pathway-box:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px rgba(91, 62, 35, 0.3);
 }
 
 @keyframes boxAppear {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(35px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-.pathway-box h2 {
-    color: #654321;
-    font-size: 27px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.pathway-box h3 {
-    color: #A67B5B;
-    font-size: 18px;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
-}
-
-.pathway-box p {
-    color: #806344;
-    font-size: 18px;
-    line-height: 1.8;
-    text-align: justify;
-}
-
-/* SCHOOL DETAILS */
-
-.school-details {
-    background: #EFE2C9;
-    border-left: 5px solid #C69A3B;
-    padding: 15px 22px;
-    margin: 25px 0;
-    text-align: left;
-    border-radius: 8px;
-}
-
-.school-details p {
-    color: #654321;
-    margin: 8px 0;
-    font-size: 17px;
-}
-
-/* SCHOOL IMAGE */
-
-.school-image {
-    width: 80%;
-    max-width: 600px;
-    height: 320px;
-    object-fit: cover;
-    border: 7px solid #E6D5B8;
-    border-radius: 12px;
-    margin-top: 20px;
-    box-shadow: 0 6px 15px rgba(91, 62, 35, 0.2);
-    transition: transform 0.4s ease;
-}
-
-.school-image:hover {
-    transform: scale(1.03) rotate(-1deg);
-}
-
-/* ARROW */
-
-.pathway-arrow {
-    color: #F5E8D0;
-    font-size: 45px;
-    margin: 25px 0;
-    text-shadow: 2px 3px 5px #654321;
-    animation: arrowMove 1.8s ease-in-out infinite;
-}
-
-@keyframes arrowMove {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(10px);
-    }
-}
-
-/* FOOTER - BIGGER CURSIVE FONT */
-
-.footer {
-    text-align: center;
-    color: #F5E8D0;
-    font-family: 'Lobster', cursive;
-    font-size: 34px;
-    font-weight: 400;
-    letter-spacing: 1px;
-    margin: 70px 15px 35px;
-    text-shadow: 2px 3px 5px #654321;
-    animation: footerFloat 3s ease-in-out infinite;
 }
 
 @keyframes footerFloat {
     0%, 100% {
         transform: translateY(0);
     }
-
     50% {
-        transform: translateY(-6px);
+        transform: translateY(-7px);
     }
 }
 
 /* RESPONSIVE */
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 800px) {
 
     .header {
         margin: 30px 15px;
-        padding: 40px 20px;
+        padding: 30px 20px;
     }
 
     .header h1 {
-        font-size: 27px;
-    }
-
-    .header p {
-        font-size: 16px;
+        font-size: 28px;
     }
 
     .main-title {
         font-size: 27px;
     }
 
-    .footer {
-        font-size: 27px;
+    .education-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
     }
 
-    .pathway-box {
-        padding: 25px 20px;
-    }
-
-    .pathway-box h2 {
-        font-size: 22px;
-    }
-
-    .pathway-box p {
-        font-size: 16px;
-    }
-
-    .school-image {
+    .education-photo {
         width: 100%;
+        max-width: 400px;
         height: 230px;
     }
 
-    .icon-book {
-        left: 12px;
+    .education-description {
+        text-align: center;
     }
 
-    .icon-pencil {
-        right: 12px;
-    }
-
-    .icon-cap {
-        left: 20px;
-    }
-
-    .icon-openbook {
-        right: 20px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    ul li {
+        float: none;
     }
 }
 
@@ -454,20 +329,16 @@ ul li a.active {
     <li style="float:right"><a href="index.html">HOME</a></li>
 </ul>
 
+<!-- DECORATIONS -->
+
+<div class="decoration one">✿</div>
+<div class="decoration two">✧</div>
+<div class="decoration three">❀</div>
+<div class="decoration four">✦</div>
+
 <!-- HEADER -->
 
 <div class="header">
-
-    <div class="floating-icons">
-        <span class="icon-book">✿</span>
-        <span class="icon-pencil">✎</span>
-        <span class="icon-cap">✧</span>
-        <span class="icon-star">✦</span>
-        <span class="icon-openbook">❀</span>
-    </div>
-
-    <span class="decor-star star-one">✧</span>
-    <span class="decor-star star-two">✦</span>
 
     <h1>MY EDUCATION JOURNEY</h1>
 
@@ -482,102 +353,99 @@ ul li a.active {
 
 </div>
 
-<!-- MAIN TITLE -->
+<!-- EDUCATION SECTION -->
 
-<h1 class="main-title">Every Chapter Shapes My Story</h1>
+<div class="container">
 
-<!-- PRIMARY SCHOOL -->
+    <h1 class="main-title">Every Chapter Shapes My Story</h1>
 
-<div class="pathway-section">
+    <!-- PRIMARY SCHOOL -->
 
-    <div class="pathway-number">1</div>
+    <div class="education-card">
 
-    <div class="pathway-box">
+        <img src="media/sk.png"
+             class="education-photo"
+             alt="SK Taman Universiti 4">
 
-        <h2>PRIMARY SCHOOL</h2>
-        <h3>SEKOLAH KEBANGSAAN (SK)</h3>
+        <div class="education-info">
 
-        <p>
-            My educational journey began during my primary school years.
-            This was where I learned the basics of education, discovered
-            new interests, and built my first friendships. Those early
-            experiences taught me the importance of discipline, curiosity,
-            and enjoying every little moment of learning.
-        </p>
+            <div class="education-number">01</div>
 
-        <div class="school-details">
-            <p><strong>School Name:</strong> SK Taman Universiti 4</p>
-            <p><strong>Year:</strong> 2013 - 2018</p>
+            <h2>PRIMARY SCHOOL</h2>
+
+            <div class="school-name">
+                SK Taman Universiti 4
+            </div>
+
+            <div class="education-year">
+                2013 – 2018
+            </div>
+
+            <p class="education-description">
+                My educational journey began here, where I gained my first learning experiences, built friendships, and created beautiful childhood memories.
+            </p>
+
         </div>
-
-        <img src="media/sk.png" alt="Primary School" class="school-image">
 
     </div>
 
-    <div class="pathway-arrow">↓</div>
+    <!-- SECONDARY SCHOOL -->
 
-</div>
+    <div class="education-card">
 
-<!-- SECONDARY SCHOOL -->
+        <img src="media/smk.png"
+             class="education-photo"
+             alt="SMK Taman Universiti 2">
 
-<div class="pathway-section">
+        <div class="education-info">
 
-    <div class="pathway-number">2</div>
+            <div class="education-number">02</div>
 
-    <div class="pathway-box">
+            <h2>SECONDARY SCHOOL</h2>
 
-        <h2>SECONDARY SCHOOL</h2>
-        <h3>SEKOLAH MENENGAH KEBANGSAAN (SMK)</h3>
+            <div class="school-name">
+                SMK Taman Universiti 2
+            </div>
 
-        <p>
-            My secondary school years were filled with new challenges,
-            meaningful experiences, and valuable lessons. During this
-            period, I became more independent, gained confidence, and
-            learned to take responsibility for myself. It was also a
-            chapter where I developed my interests, created unforgettable
-            memories, and discovered more about who I wanted to become.
-        </p>
+            <div class="education-year">
+                2019 – 2023
+            </div>
 
-        <div class="school-details">
-            <p><strong>School Name:</strong> SMK Taman Universiti 2</p>
-            <p><strong>Year:</strong> 2019 - 2023</p>
+            <p class="education-description">
+                A meaningful chapter filled with new challenges, valuable lessons, friendships, and experiences that helped me become more independent and confident.
+            </p>
+
         </div>
-
-        <img src="media/smk.png" alt="Secondary School" class="school-image">
 
     </div>
 
-    <div class="pathway-arrow">↓</div>
+    <!-- UNIVERSITY -->
 
-</div>
+    <div class="education-card">
 
-<!-- UNIVERSITY -->
+        <img src="media/uitm.png"
+             class="education-photo"
+             alt="UiTM Johor Segamat Campus">
 
-<div class="pathway-section">
+        <div class="education-info">
 
-    <div class="pathway-number">3</div>
+            <div class="education-number">03</div>
 
-    <div class="pathway-box">
+            <h2>UNIVERSITY</h2>
 
-        <h2>UNIVERSITY</h2>
-        <h3>UNIVERSITI TEKNOLOGI MARA (UiTM)</h3>
+            <div class="school-name">
+                Universiti Teknologi MARA (UiTM)
+            </div>
 
-        <p>
-            Currently, I am continuing my educational journey at Universiti
-            Teknologi MARA (UiTM), Johor, Segamat Campus, pursuing a Diploma
-            in Information Management. University life has given me the
-            opportunity to gain new knowledge, develop practical skills,
-            and experience different responsibilities. Every challenge
-            and opportunity has become part of my growth, bringing me
-            one step closer to achieving my future dreams.
-        </p>
+            <div class="education-year">
+                Present
+            </div>
 
-        <div class="school-details">
-            <p><strong>Programme:</strong> Diploma in Information Management</p>
-            <p><strong>Institution:</strong> UiTM Johor, Segamat Campus</p>
+            <p class="education-description">
+                Currently pursuing a Diploma in Information Management at UiTM Johor, Segamat Campus, where I continue to develop my knowledge, practical skills, and prepare myself for future opportunities.
+            </p>
+
         </div>
-
-        <img src="media/uitm.png" alt="UiTM University" class="school-image">
 
     </div>
 
@@ -586,7 +454,7 @@ ul li a.active {
 <!-- FOOTER -->
 
 <div class="footer">
-    <p>✧ Every step is a part of my story. ✧</p>
+    ✧ Every step is a part of my story. ✧
 </div>
 
 </body>
